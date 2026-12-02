@@ -1,63 +1,221 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; style-src-attr 'none'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>STARTRADER case study | Roy Xiong</title>
-<meta name="title-en" content="STARTRADER case study | Roy Xiong"><meta name="title-zh" content="STARTRADER 案例 | Roy Xiong">
-<meta name="description" content="STARTRADER trading app design system at Hytech: 44 variables in light and dark, 29 paint styles, 14 text styles, a 7-step spacing scale, four user flows and 13 interface languages.">
-<meta name="theme-color" content="#F2F0EA">
+<title>STARTRADER Case Study — Roy Xiong</title>
+<meta name="title-en" content="STARTRADER Case Study — Roy Xiong">
+<meta name="title-zh" content="STARTRADER 案例研究 — Roy Xiong">
+<meta name="description" content="STARTRADER trading app design system at Hytech: 44 light/dark variables, 29 paint styles, 14 text styles, 7-step spacing, 4 user flows and 13 interface languages.">
+<meta name="theme-color" content="#0B0D10">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
-<meta property="og:title" content="STARTRADER case study | Roy Xiong">
-<meta property="og:description" content="STARTRADER trading app design system at Hytech: 44 variables in light and dark, 29 paint styles, 14 text styles, a 7-step spacing scale, four user flows and 13 interface languages.">
-<meta property="og:image" content="https://rainmanx2023-spec.github.io/assets/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="../fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="STARTRADER Case Study — Roy Xiong">
+<meta property="og:description" content="44 dual-mode variables, 13 languages, 4 user flows delivered in 4 phases with explicit trade-offs.">
+<meta property="og:image" content="../assets/og.png">
+<link rel="preload" href="../fonts/HostGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
-<script>document.documentElement.classList.add('js')</script>
-<script src="../js/main.js" defer></script>
+<script src="../js/boot.js"></script>
+<script src="../js/lenis.min.js" defer></script><script src="../js/main.js" defer></script><script src="../js/fx.js" defer></script>
 </head>
 <body id="top">
-<a class="skip" href="#main" data-zh="跳到內容">Skip to content</a>
+<a class="skip" href="#main" data-zh="跳到主要內容">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
+
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
-    <a class="brand" href="../index.html" aria-label="Roy Xiong, home"><i aria-hidden="true"></i>Roy Xiong</a>
-    <nav class="nav mono" aria-label="Main"><a href="../index.html#work" aria-current="page" data-zh="作品">Work</a><a href="../index.html#about" data-zh="關於">About</a><a href="../index.html#services" data-zh="服務">Services</a><a href="../index.html#contact" data-zh="聯絡">Contact</a></nav>
+    <a class="brand" href="../index.html" aria-label="Roy Xiong, home" data-zh-label="Roy Xiong，首頁">Roy Xiong</a>
+    <nav class="nav mono" aria-label="Primary navigation">
+      <a href="../index.html#work" aria-current="page" data-zh="作品">Work</a>
+      <a href="../index.html#about" data-zh="關於">About</a>
+      <a href="../index.html#services" data-zh="服務">Services</a>
+      <a href="../index.html#contact" data-zh="聯絡">Contact</a>
+    </nav>
     <div class="hdr-r">
-      <span class="clock mono" id="clock" aria-hidden="true">Kawasaki</span>
-      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true"><span>EN</span></button><button type="button" data-lang="zh" aria-pressed="false"><span>繁中</span></button></div>
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch to light mode">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg>
+        <span>Light</span>
+      </button>
+      <div class="ctl-group" role="group" aria-label="Language" data-zh-label="語言">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
+      </div>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
     </div>
   </div>
 </header>
-<nav class="menu" id="menu" aria-label="Menu"><a href="../index.html#work"><span>01</span><b data-zh="作品">Work</b></a><a href="../index.html#about"><span>02</span><b data-zh="關於">About</b></a><a href="../index.html#services"><span>03</span><b data-zh="服務">Services</b></a><a href="../index.html#contact"><span>04</span><b data-zh="聯絡">Contact</b></a><p class="mono">Kawasaki, Japan &middot; <a href="mailto:harry61033@gmail.com">harry61033@gmail.com</a></p></nav>
+
+<nav class="menu" id="menu" aria-label="Mobile menu">
+  <a href="../index.html#work"><span data-zh="作品">Work</span><span class="ar" aria-hidden="true"></span></a>
+  <a href="../index.html#about"><span data-zh="關於">About</span><span class="ar" aria-hidden="true"></span></a>
+  <a href="../index.html#contact"><span data-zh="聯絡">Contact</span><span class="ar" aria-hidden="true"></span></a>
+  <div class="menu-foot mono">
+    <span>Kawasaki, Japan, JST</span>
+    <a href="mailto:harry61033@gmail.com">harry61033@gmail.com</a>
+  </div>
+</nav>
+
 <main id="main">
-<section class="c-hero" data-hdr="paper"><div class="wrap">
-<p class="crumb mono"><a href="../index.html#work" data-zh="作品">Work</a><span aria-hidden="true">/</span><span data-zh="案例 01">Case 01</span></p>
-<h1 class="c-title"><span class="w">STARTRADER</span></h1>
-<dl class="meta"><div><dt class="mono" data-zh="客戶">Client</dt><dd data-zh="STARTRADER（經 Hytech）">STARTRADER (via Hytech)</dd></div><div><dt class="mono" data-zh="年份">Year</dt><dd>2024</dd></div><div><dt class="mono" data-zh="角色">Role</dt><dd data-zh="User Interface Designer，Hytech">User Interface Designer, Hytech</dd></div><div><dt class="mono" data-zh="重點">Focus</dt><dd data-zh="交易 App 設計系統">Trading app design system</dd></div></dl>
-<div class="c-stage"><div class="stage"><div class="phones"><div class="ph"><img src="../assets/crops/st-chart-light.jpg" width="1016" height="2236" alt="STARTRADER DJ30 chart screen, light mode" decoding="async"></div><div class="ph"><img src="../assets/crops/st-chart-dark.jpg" width="1016" height="2236" alt="STARTRADER DJ30 chart screen, dark mode" decoding="async"></div><div class="ph"><img src="../assets/crops/st-watch.jpg" width="1016" height="2236" alt="STARTRADER watchlist screen with equity and margin level" decoding="async"></div></div></div></div>
-</div></section><section class="chap" data-hdr="paper"><div class="wrap chap-grid"><div class="rail mono"><b aria-hidden="true">01</b><span data-zh="情境">Context</span></div><div class="body"><p class="big" data-zh="我 2024 年在 Hytech 參與 STARTRADER App 的設計系統。">I worked on the STARTRADER app design system at Hytech in 2024.</p><p class="copy" data-zh="內容包含 44 個明暗雙模式變數、29 個 paint styles、14 個 text styles、7 級間距，涵蓋四條使用者流程，分四階段交付，介面支援 13 種語言。" style="margin-top:1.4em">It holds 44 variables in light and dark, 29 paint styles, 14 text styles and a 7-step spacing scale. The work covers four user flows, was delivered in four phases and supports 13 interface languages.</p><ul class="roles"><li data-zh="參與含亮色與暗色模式的變數集合。">Worked on the variable collection with a Light and a Dark mode.</li><li data-zh="參與 paint styles、text styles 與 7 級間距。">Worked on paint styles, text styles and the 7-step spacing scale.</li><li data-zh="規劃四條使用者流程。">Mapped four user flows.</li><li data-zh="決定陰影與格線在哪些地方跟隨 iOS 與 Android 的平台慣例。">Worked out where shadow and grid follow iOS and Android conventions.</li></ul><ol class="phases" aria-label="Delivered in four phases"><li><span class="mono" data-zh="階段 1">Phase 1</span></li><li><span class="mono" data-zh="階段 2">Phase 2</span></li><li><span class="mono" data-zh="階段 3">Phase 3</span></li><li><span class="mono" data-zh="階段 4">Phase 4</span></li></ol></div></div></section><section class="chap tight" data-hdr="paper"><div class="wrap chap-grid"><div class="rail mono"><b aria-hidden="true">02</b><span data-zh="問題">Problem</span></div><div class="body"><p class="big" data-zh="同一個介面，要在亮色與暗色都能用，還要撐得住 13 種語言。">One interface had to work in light and dark, and hold up in 13 languages.</p><div class="trio"><div><b>1</b><span data-zh="個介面">interface</span></div><div><b>2</b><span data-zh="種外觀模式">appearance modes</span></div><div><b>13</b><span data-zh="種介面語言">interface languages</span></div></div></div></div></section><section class="ink" data-hdr="ink"><div class="wrap">
-<div class="wblock"><div class="wsticky">
-<div class="wtxt"><p class="mono" style="color:var(--accent-ink);margin-bottom:18px"><span data-zh="03 決定">03 Decision</span></p><p class="big" data-zh="一組變數，同時承載亮色與暗色。">One variable set holds light and dark.</p><p class="copy" data-zh="44 個變數放在同一個集合，含亮色與暗色兩種模式。捲動、拖曳手機或使用滑桿，在兩種模式間切換。" style="margin-top:1em">All 44 variables sit in one collection with a Light and a Dark mode. Scroll, drag the phone or use the slider to move between the two.</p><div class="why"><span class="mono" data-zh="排除的做法">Ruled out</span><p data-zh="兩套獨立色票建立起來比較快，但無法保持同步。">Two separate palettes would have been faster to set up and impossible to keep in sync.</p></div></div>
-<div class="wwrap" style="--r:2.201">
-<div class="whead mono" aria-hidden="true"><span data-zh="亮色">Light</span><span data-zh="暗色">Dark</span></div>
-<div class="wipe" role="img" aria-label="STARTRADER DJ30 chart, light mode on the left and dark mode on the right" data-zh-label="亮色在左、暗色在右的同一畫面，可用捲動或下方滑桿比較">
-<img src="../assets/crops/st-chart-dark.jpg" width="1016" height="2236" alt="" decoding="async"><img class="top" src="../assets/crops/st-chart-light.jpg" width="1016" height="2236" alt="" decoding="async"><span class="edge" aria-hidden="true"></span></div>
-<label class="cmp-ctl mono"><span data-zh="亮色">Light</span><input type="range" min="0" max="100" value="50" aria-label="Compare light and dark" data-zh-label="比較亮色與暗色"><span data-zh="暗色">Dark</span></label>
-</div></div></div></div></section><section class="chap tight" data-hdr="paper"><div class="wrap chap-grid"><div class="rail mono"><b aria-hidden="true">04</b><span data-zh="取捨">Trade-offs</span></div><div class="body"><p class="big" data-zh="另外三個決定，每一個都放棄了一些東西。">Three more decisions. Each one gave something up.</p><ol class="decs"><li><span class="mono n">A</span><div><h2 data-zh="品牌色是替換，不是調亮">The brand colour swaps rather than shifts</h2><p class="copy" data-zh="品牌色在暗色模式換成另一個值，而不是只調亮一點。">The brand colour takes a different value in dark mode instead of being nudged lighter.</p><div class="why"><span class="mono" data-zh="排除的做法">Ruled out</span><p data-zh="把深藍調亮雖然讓色票看起來一致，但品牌會沉進暗色背景裡。">Tuning the navy lighter would have kept the swatches consistent and buried the brand against the dark ground.</p></div></div></li><li><span class="mono n">B</span><div><h2 data-zh="陰影與格線跟著各平台走">Shadow and grid follow each platform</h2><p class="copy" data-zh="陰影與格線交給 iOS 與 Android 各自的平台慣例，不綁成同一個共用定義。">Shadow and grid are left to iOS and Android platform conventions rather than being pinned to one shared definition.</p><div class="why"><span class="mono" data-zh="排除的做法">Ruled out</span><p data-zh="兩個平台的層級模型不同，硬套同一組陰影級距沒有好處。">Two platforms with different elevation models do not benefit from a single imposed shadow scale.</p></div></div></li><li><span class="mono n">C</span><div><h2 data-zh="三個入口，同一個確認模式">Three entry points, one confirmation pattern</h2><p class="copy" data-zh="三個入口共用同一個確認模式。審核狀態是唯一可能懸置好幾天的畫面，所以它用通知色。">Three entry points share one confirmation pattern. Review status is the only screen that can sit unresolved for days, so it uses the notification colours.</p><div class="why buy"><span class="mono" data-zh="換來什麼">What it buys</span><p data-zh="學一次，到處都能用。">Learn it once, and it works everywhere.</p></div><div class="why"><span class="mono" data-zh="排除的做法">Ruled out</span><p data-zh="不用市場色：錢在移動，和價格在變動不是同一件事。">Not the market colours: money moving is not the same as a price moving.</p></div></div></li></ol></div></div></section><section class="chap ink tight" data-hdr="ink"><div class="wrap chap-grid"><div class="rail mono"><b aria-hidden="true">05</b><span data-zh="畫面">Screens</span></div><div class="body"><p class="big" data-zh="同一套系統用在訂單、歷史與個人頁。">The same system on orders, history and profile.</p></div></div>
-<div class="wrap"><div class="loupe"><img src="../assets/crops/st-use-row2.jpg" width="2000" height="1183" alt="STARTRADER orders, history and profile screens" decoding="async" loading="lazy"><div class="lens" aria-hidden="true"></div></div><span class="hint mono" data-zh="滑鼠移到畫面上可放大細節">Move the pointer over the screens to magnify detail</span></div></section><section class="chap tight" data-hdr="paper"><div class="wrap chap-grid"><div class="rail mono"><b aria-hidden="true">06</b><span data-zh="語言">Languages</span></div><div class="body"><p class="big" data-zh="13 種介面語言。">13 interface languages.</p><p class="copy" data-zh="按鈕、頁籤與帳戶標籤都要容得下較長的譯文。切換下方範例，看同一張卡片在四種語言下如何換行。" style="margin-top:1.2em">Buttons, tabs and account labels have to hold longer translated strings. Switch the sample below to see one card wrap in four languages.</p><div class="wtest" data-seg="en">
-<div class="seg mono" role="group" aria-label="Sample language" data-zh-label="範例語言"><button type="button" data-v="en" aria-pressed="true">EN</button><button type="button" data-v="zh" aria-pressed="false">繁中</button><button type="button" data-v="es" aria-pressed="false">ES</button><button type="button" data-v="ja" aria-pressed="false">日本語</button></div>
-<div class="wcard">
-<div class="wtabs"><span class="on"><i data-l="en">Open</i><i data-l="zh">持倉</i><i data-l="es">Posiciones abiertas</i><i data-l="ja">保有中</i></span><span><i data-l="en">Pending</i><i data-l="zh">掛單</i><i data-l="es">Órdenes pendientes</i><i data-l="ja">待機中</i></span><span><i data-l="en">History</i><i data-l="zh">歷史</i><i data-l="es">Historial</i><i data-l="ja">履歴</i></span></div>
-<div class="wrow"><b><i data-l="en">Account</i><i data-l="zh">帳戶</i><i data-l="es">Resumen de la cuenta</i><i data-l="ja">口座</i></b><span class="wv">123456.78 USD</span></div>
-<div class="wbtns"><span class="b1"><i data-l="en">Deposit</i><i data-l="zh">入金</i><i data-l="es">Depositar fondos</i><i data-l="ja">入金する</i></span><span class="b2"><i data-l="en">New order</i><i data-l="zh">新增訂單</i><i data-l="es">Crear una orden nueva</i><i data-l="ja">新規注文</i></span></div>
-</div>
-<p class="cap2 mono" data-zh="用 HTML 重做的寬度測試示意，不是 App 畫面，也不代表交付過的語言。">Width test redrawn in HTML to show wrapping. Not an app screen, and not a list of delivered languages.</p>
-</div></div></div></section><section class="chap tight" data-hdr="paper"><div class="wrap chap-grid"><div class="rail mono"><b aria-hidden="true">07</b><span data-zh="交付內容">Delivery</span></div><div class="body"><ul class="ledger"><li><b>44</b><span data-zh="個變數，含亮色與暗色">variables, in light and dark</span></li><li><b>29</b><span data-zh="paint styles">paint styles</span></li><li><b>14</b><span data-zh="text styles">text styles</span></li><li><b>7</b><span data-zh="級間距">spacing steps</span></li><li><b>4</b><span data-zh="條使用者流程，分 4 階段交付">user flows, delivered in 4 phases</span></li><li><b>13</b><span data-zh="種介面語言">interface languages</span></li></ul></div></div></section><section class="ink next" data-hdr="ink"><div class="wrap"><a href="vt-markets.html"><span class="mono" data-zh="下一個案例">Next case</span><span class="mega">VT Markets <span aria-hidden="true">&rarr;</span></span></a></div>
-<div class="wrap"><div class="foot mono"><span>&copy; 2026 Roy Xiong</span><a href="mailto:harry61033@gmail.com">harry61033@gmail.com</a><a href="https://www.linkedin.com/in/royxiong/" rel="noopener">LinkedIn</a><a href="#top" data-top data-zh="回到頂端">Back to top</a></div></div></section>
+  <section class="c-hero" aria-labelledby="ct">
+    <div class="wrap">
+      <p class="crumb mono">
+        <a href="../index.html#work" data-zh="作品">Work</a>
+        <span aria-hidden="true">/</span>
+        <span data-zh="案例研究">Case study</span>
+      </p>
+      <h1 class="c-title" id="ct">STARTRADER</h1>
+      <dl class="meta">
+        <div><dt class="mono" data-zh="客戶與公司">Client</dt><dd data-zh="STARTRADER，經 Hytech">STARTRADER, via Hytech</dd></div>
+        <div><dt class="mono" data-zh="年份">Year</dt><dd>2024</dd></div>
+        <div><dt class="mono" data-zh="角色">Role</dt><dd>User Interface Designer</dd></div>
+        <div><dt class="mono" data-zh="範圍">Focus</dt><dd data-zh="交易 App 設計系統 · 13 語系">Trading app design system · 13 languages</dd></div>
+      </dl>
+      <div class="c-stage">
+        <div class="stage">
+          <div class="phones">
+            <div class="ph"><img src="../assets/img/st-chart-light.webp" width="1016" height="2236" alt="STARTRADER DJ30 chart screen in light mode" decoding="async"></div>
+            <div class="ph"><img src="../assets/img/st-chart-dark.webp" width="1016" height="2236" alt="STARTRADER DJ30 chart screen in dark mode" decoding="async"></div>
+            <div class="ph"><img src="../assets/img/st-watch.webp" width="1016" height="2236" alt="STARTRADER watchlist screen with equity and margin level" decoding="async"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chap">
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="背景與問題">Context &amp; problem</div>
+      <div class="body">
+        <p class="big" data-zh="同一個交易 App，要在亮色與暗色都清楚，還要撐得住 13 種語言。">One trading app had to read clearly in light and dark, and hold up across 13 languages.</p>
+        <p class="copy u-mt16" data-zh="2024 年我在台北 Hytech 參與 STARTRADER 設計系統，直接和 PM 與工程師開 sprint planning。我們建了一組 44 個明暗變數、29 個 paint styles、14 個 text styles 與 7 級間距，分四個階段交付四條核心流程。">In 2024 at Hytech in Taipei, I worked on the STARTRADER design system. I joined sprint planning with PMs and engineers. We shipped 44 light/dark variables, 29 paint styles, 14 text styles and a 7-step spacing scale across four flows in four phases.</p>
+        <ul class="roles">
+          <li data-zh="參與 44 個明暗雙模式變數，而不是兩套獨立色票。">Worked on 44 variables with Light and Dark modes, instead of two separate palettes.</li>
+          <li data-zh="整理 29 個 paint styles、14 個 text styles 與 7 級間距比例。">Structured 29 paint styles, 14 text styles and a 7-step spacing scale.</li>
+          <li data-zh="規劃四條使用者流程，並界定 iOS 與 Android 各自的陰影與格線平台慣例。">Mapped four user flows and defined where shadow and grid follow iOS and Android conventions.</li>
+        </ul>
+        <ol class="phases" aria-label="Four delivery phases">
+          <li><span class="mono" data-zh="階段 1">Phase 1</span></li>
+          <li><span class="mono" data-zh="階段 2">Phase 2</span></li>
+          <li><span class="mono" data-zh="階段 3">Phase 3</span></li>
+          <li><span class="mono" data-zh="階段 4">Phase 4</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="modes">
+    <div class="wrap wgrid" data-wipe-group>
+      <div>
+        <p class="mono u-mb12" data-zh="核心系統決策">Core system decisions</p>
+        <h2 class="big" data-zh="44 個明暗雙模式變數，同時驅動亮色與暗色。">44 variables drive both light and dark modes.</h2>
+        <p class="copy u-mt16" data-zh="拖曳右側手機或操作下方滑桿，即可對照同一個 DJ30 行情圖表在亮暗模式間的色彩映射：文字與背景平滑反轉，而品牌色則依模式分別取值。">Drag across the screen or move the slider to inspect how the same DJ30 chart screen remaps between modes: surfaces invert cleanly while the brand colour is resolved per mode.</p>
+        <div class="why u-mt24">
+          <span class="mono" data-zh="排除的做法">Ruled out</span>
+          <p data-zh="拆成兩套獨立色票雖然建置較快，但難以保持同步。">Two separate palettes would have been faster to set up but difficult to keep in sync.</p>
+        </div>
+      </div>
+      <div class="wwrap">
+        <div class="whead mono" aria-hidden="true"><span data-zh="亮色">Light</span><span data-zh="暗色">Dark</span></div>
+        <div class="bezel">
+          <div class="wipe" role="img" aria-label="STARTRADER DJ30 chart light and dark comparison" data-zh-label="STARTRADER DJ30 圖表明暗比較">
+            <img src="../assets/img/st-chart-dark.webp" width="1016" height="2236" alt="STARTRADER DJ30 chart dark mode" decoding="async">
+            <img class="top" src="../assets/img/st-chart-light.webp" width="1016" height="2236" alt="" decoding="async">
+            <span class="edge" aria-hidden="true"></span>
+            <span class="knob" aria-hidden="true"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 2L1 5l3 3M8 2l3 3-3 3"/></svg></span>
+          </div>
+        </div>
+        <label class="cmp-ctl mono">
+          <span data-zh="亮色">Light</span>
+          <input type="range" min="4" max="96" value="50" aria-label="Compare light and dark mode on STARTRADER chart" data-zh-label="比較亮暗模式">
+          <span data-zh="暗色">Dark</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="chap" id="decisions">
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="設計取捨">Trade-offs</div>
+      <div class="body">
+        <h2 class="big" data-zh="三個關鍵取捨，每一個都明確寫下排除做法。">Three design trade-offs, each with what was ruled out.</h2>
+        <ol class="decs">
+          <li>
+            <span class="tag-letter">A</span>
+            <div>
+              <h3 data-zh="品牌色在暗色模式採「替換」而非「調亮」">The brand colour swaps rather than shifts</h3>
+              <p class="copy" data-zh="在暗色背景上為品牌色指定獨立色值，而非只把原本深藍往上調亮。">Dark mode assigns a dedicated brand value instead of simply nudging the light-mode navy brighter.</p>
+              <div class="why"><span class="mono" data-zh="排除的做法">Ruled out</span><p data-zh="單純把深藍調亮雖讓色票數值看起來統一，但會讓品牌識別在暗底上失焦下沉。">Nudging navy lighter kept palette math tidy but buried brand recognition against the dark canvas.</p></div>
+            </div>
+          </li>
+          <li>
+            <span class="tag-letter">B</span>
+            <div>
+              <h3 data-zh="陰影與格線交由 iOS 與 Android 各自遵循平台慣例">Shadow and grid follow each platform</h3>
+              <p class="copy" data-zh="保留系統元件與文字色彩統一，但陰影層級與格線交給 iOS 與 Android 各自的原生慣例。">Shared tokens govern colour and type, while elevation shadows and grids respect iOS and Android native conventions.</p>
+              <div class="why"><span class="mono" data-zh="排除的做法">Ruled out</span><p data-zh="強行把兩套層級模型壓成同一組陰影級距，只會增加雙端開發成本卻無助於使用者體驗。">Forcing one imposed shadow scale onto two different elevation models adds engineering friction without user benefit.</p></div>
+            </div>
+          </li>
+          <li>
+            <span class="tag-letter">C</span>
+            <div>
+              <h3 data-zh="三個入口共用一個確認模式；審核等待改用通知色">Three entry points, one confirmation pattern</h3>
+              <p class="copy" data-zh="資金與帳戶相關的三個入口共享同一組確認畫面；唯一可能跨日等待的審核狀態則使用通知色而非市場漲跌色。">Three money/account entry points share one confirmation sheet. Review status — the only state that can sit unresolved for days — uses notification colours.</p>
+              <div class="why buy"><span class="mono" data-zh="換來什麼">What it buys</span><p data-zh="使用者學一次確認節奏，全 App 都能預測下一步。">Users learn the confirmation rhythm once and apply it everywhere.</p></div>
+              <div class="why"><span class="mono" data-zh="排除的做法">Ruled out</span><p data-zh="不使用市場紅綠色：資金與審核進度和行情價格漲跌是兩種不同語意。">Not market red/green: money moving or waiting on review is not price movement.</p></div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="screens">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 data-zh="實機畫面延伸">System across core screens</h2>
+        <span class="mono" data-zh="訂單、交易紀錄與已遮蔽帳號資訊的個人頁">Orders, history and profile screens with account identifiers masked</span>
+      </div>
+      <div class="screen-stack">
+        <figure class="screen-shot"><img src="../assets/img/st-orders-open.png" width="750" height="1640" alt="STARTRADER open orders screen with account information masked" loading="lazy" decoding="async"><figcaption class="mono" data-zh="未平倉訂單，帳戶資訊已遮蔽">Open orders, account information masked</figcaption></figure>
+        <figure class="screen-shot"><img src="../assets/img/st-orders-history.png" width="750" height="1640" alt="STARTRADER order history screen with account information masked" loading="lazy" decoding="async"><figcaption class="mono" data-zh="交易紀錄，帳戶資訊已遮蔽">Order history, account information masked</figcaption></figure>
+        <figure class="screen-shot"><img src="../assets/img/st-profile.png" width="750" height="1914" alt="STARTRADER profile screen with identifiers masked" loading="lazy" decoding="async"><figcaption class="mono" data-zh="個人頁，識別資料已遮蔽">Profile, identifiers masked</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chap">
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="交付清單">Delivery ledger</div>
+      <div class="body">
+        <ul class="ledger">
+          <li><b>44</b><span data-zh="個明暗雙模式變數">variables across Light and Dark modes</span></li>
+          <li><b>29</b><span data-zh="個 Paint Styles">paint styles</span></li>
+          <li><b>14</b><span data-zh="個 Text Styles">text styles</span></li>
+          <li><b>7</b><span data-zh="級間距系統">spacing scale steps</span></li>
+          <li><b>4</b><span data-zh="條使用者流程，分 4 階段交付">user flows, delivered in 4 phases</span></li>
+          <li><b>13</b><span data-zh="種介面語言支援">interface languages supported</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <a class="next-case" href="vt-markets.html">
+        <div>
+          <span class="mono" data-zh="下一個案例">Next case study</span>
+          <div class="next-title">VT Markets</div>
+        </div>
+        <span class="ar" aria-hidden="true"></span>
+      </a>
+      <footer class="foot mono">
+        <span>&copy; 2026 Roy Xiong</span>
+        <a href="../index.html#work" data-zh="返回作品列表">All work</a>
+      </footer>
+    </div>
+  </section>
 </main>
 </body>
 </html>

@@ -1,46 +1,138 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; style-src-attr 'none'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Moneta Markets case study | Roy Xiong</title>
-<meta name="title-en" content="Moneta Markets case study | Roy Xiong"><meta name="title-zh" content="Moneta Markets 案例 | Roy Xiong">
-<meta name="description" content="Moneta Markets contract work, December 2025 to July 2026: trading screen, order flow and account navigation. Screens in progress.">
-<meta name="theme-color" content="#F2F0EA">
+<title>Moneta Markets Case Study — Roy Xiong</title>
+<meta name="title-en" content="Moneta Markets Case Study — Roy Xiong">
+<meta name="title-zh" content="Moneta Markets 案例研究 — Roy Xiong">
+<meta name="description" content="Moneta Markets FX/CFD trading platform UI, Dec 2025 to Jul 2026: trading layout reorganization, order flow hierarchy, account navigation redesign and async Taiwan engineering handoff.">
+<meta name="theme-color" content="#0B0D10">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Moneta Markets case study | Roy Xiong">
-<meta property="og:description" content="Moneta Markets contract work, December 2025 to July 2026: trading screen, order flow and account navigation. Screens in progress.">
-<meta property="og:image" content="https://rainmanx2023-spec.github.io/assets/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="../fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Moneta Markets Case Study — Roy Xiong">
+<meta property="og:description" content="Trading screen scan-path reorganization, order flow state hierarchy and account navigation redesign.">
+<meta property="og:image" content="../assets/og.png">
+<link rel="preload" href="../fonts/HostGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
-<script>document.documentElement.classList.add('js')</script>
-<script src="../js/main.js" defer></script>
+<script src="../js/boot.js"></script>
+<script src="../js/lenis.min.js" defer></script><script src="../js/main.js" defer></script><script src="../js/fx.js" defer></script>
 </head>
 <body id="top">
-<a class="skip" href="#main" data-zh="跳到內容">Skip to content</a>
+<a class="skip" href="#main" data-zh="跳到主要內容">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
+
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
-    <a class="brand" href="../index.html" aria-label="Roy Xiong, home"><i aria-hidden="true"></i>Roy Xiong</a>
-    <nav class="nav mono" aria-label="Main"><a href="../index.html#work" aria-current="page" data-zh="作品">Work</a><a href="../index.html#about" data-zh="關於">About</a><a href="../index.html#services" data-zh="服務">Services</a><a href="../index.html#contact" data-zh="聯絡">Contact</a></nav>
+    <a class="brand" href="../index.html" aria-label="Roy Xiong, home" data-zh-label="Roy Xiong，首頁">Roy Xiong</a>
+    <nav class="nav mono" aria-label="Primary navigation">
+      <a href="../index.html#work" aria-current="page" data-zh="作品">Work</a>
+      <a href="../index.html#about" data-zh="關於">About</a>
+      <a href="../index.html#services" data-zh="服務">Services</a>
+      <a href="../index.html#contact" data-zh="聯絡">Contact</a>
+    </nav>
     <div class="hdr-r">
-      <span class="clock mono" id="clock" aria-hidden="true">Kawasaki</span>
-      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true"><span>EN</span></button><button type="button" data-lang="zh" aria-pressed="false"><span>繁中</span></button></div>
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch to light mode">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg>
+        <span>Light</span>
+      </button>
+      <div class="ctl-group" role="group" aria-label="Language" data-zh-label="語言">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
+      </div>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
     </div>
   </div>
 </header>
-<nav class="menu" id="menu" aria-label="Menu"><a href="../index.html#work"><span>01</span><b data-zh="作品">Work</b></a><a href="../index.html#about"><span>02</span><b data-zh="關於">About</b></a><a href="../index.html#services"><span>03</span><b data-zh="服務">Services</b></a><a href="../index.html#contact"><span>04</span><b data-zh="聯絡">Contact</b></a><p class="mono">Kawasaki, Japan &middot; <a href="mailto:harry61033@gmail.com">harry61033@gmail.com</a></p></nav>
+
+<nav class="menu" id="menu" aria-label="Mobile menu">
+  <a href="../index.html#work"><span data-zh="作品">Work</span><span class="ar" aria-hidden="true"></span></a>
+  <a href="../index.html#about"><span data-zh="關於">About</span><span class="ar" aria-hidden="true"></span></a>
+  <a href="../index.html#contact"><span data-zh="聯絡">Contact</span><span class="ar" aria-hidden="true"></span></a>
+  <div class="menu-foot mono">
+    <span>Kawasaki, Japan, JST</span>
+    <a href="mailto:harry61033@gmail.com">harry61033@gmail.com</a>
+  </div>
+</nav>
+
 <main id="main">
-<section class="c-hero" data-hdr="paper"><div class="wrap">
-<p class="crumb mono"><a href="../index.html#work" data-zh="作品">Work</a><span aria-hidden="true">/</span><span data-zh="案例 04">Case 04</span></p>
-<h1 class="c-title long"><span class="w">Moneta Markets</span></h1>
-<dl class="meta"><div><dt class="mono" data-zh="客戶">Client</dt><dd>Moneta Markets</dd></div><div><dt class="mono" data-zh="期間">Period</dt><dd>2025.12 to 2026.07</dd></div><div><dt class="mono" data-zh="角色">Role</dt><dd data-zh="UI/UX Designer，全職合約，遠距">UI/UX Designer, full-time contract, remote</dd></div><div><dt class="mono" data-zh="重點">Focus</dt><dd data-zh="交易平台介面">Trading platform UI</dd></div></dl>
-<div class="c-stage"><div class="pending"><p class="mono" data-zh="畫面補圖中">Screens in progress</p><p data-zh="取得實際匯出畫面後會補上。">They will be added when real exports are ready.</p></div></div>
-</div></section><section class="chap" data-hdr="paper"><div class="wrap chap-grid"><div class="rail mono"><b aria-hidden="true">01</b><span data-zh="情境">Context</span></div><div class="body"><p class="big" data-zh="2025 年 12 月至 2026 年 7 月，我在外匯與差價合約券商 Moneta Markets 擔任全職遠距合約 UI/UX 設計師。">From December 2025 to July 2026 I worked as UI/UX Designer on a full-time remote contract at Moneta Markets, an FX and CFD broker.</p><p class="copy" data-zh="以非同步方式向台灣工程團隊交付 Figma 設計與元件規格。" style="margin-top:1.4em">I delivered Figma designs and component specs to the Taiwan engineering team asynchronously.</p></div></div></section><section class="chap tight" data-hdr="paper"><div class="wrap chap-grid"><div class="rail mono"><b aria-hidden="true">02</b><span data-zh="範圍">Scope</span></div><div class="body"><ul class="roles"><li data-zh="重整交易畫面版面，涵蓋報價、持倉與下單資訊。">Rearranged the trading screen layout for quotes, positions and order information.</li><li data-zh="調整下單流程的視覺層級，涵蓋關鍵動作與狀態。">Adjusted the visual hierarchy of the order flow for key actions and states.</li><li data-zh="重新設計帳戶管理導覽，縮短常用路徑。">Redesigned account management navigation to shorten common paths.</li><li data-zh="與台灣工程團隊非同步合作，交付 Figma 設計與元件規格。">Delivered Figma designs and component specs to engineers in Taiwan, working asynchronously.</li></ul></div></div></section><section class="ink next" data-hdr="ink"><div class="wrap"><a href="startrader.html"><span class="mono" data-zh="回到第一個案例">Back to the first case</span><span class="mega">STARTRADER <span aria-hidden="true">&rarr;</span></span></a></div>
-<div class="wrap"><div class="foot mono"><span>&copy; 2026 Roy Xiong</span><a href="mailto:harry61033@gmail.com">harry61033@gmail.com</a><a href="https://www.linkedin.com/in/royxiong/" rel="noopener">LinkedIn</a><a href="#top" data-top data-zh="回到頂端">Back to top</a></div></div></section>
+  <section class="c-hero" aria-labelledby="ct">
+    <div class="wrap">
+      <p class="crumb mono">
+        <a href="../index.html#work" data-zh="作品">Work</a>
+        <span aria-hidden="true">/</span>
+        <span data-zh="案例研究">Case study</span>
+      </p>
+      <h1 class="c-title" id="ct">Moneta Markets</h1>
+      <dl class="meta">
+        <div><dt class="mono" data-zh="客戶">Client</dt><dd>Moneta Markets, FX/CFD</dd></div>
+        <div><dt class="mono" data-zh="期間">Period</dt><dd>2025.12 – 2026.07</dd></div>
+        <div><dt class="mono" data-zh="角色">Role</dt><dd data-zh="UI/UX Designer · 遠距全職合約">UI/UX Designer · Full-time remote contract</dd></div>
+        <div><dt class="mono" data-zh="協作對象">Engineering</dt><dd data-zh="台灣工程團隊，非同步交付 Figma 規格">Taiwan engineering team, async Figma specs</dd></div>
+      </dl>
+
+
+    </div>
+  </section>
+
+  <section class="chap">
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="專案脈絡與範圍">Context &amp; scope</div>
+      <div class="body">
+        <p class="big" data-zh="我在 Moneta Markets 遠距負責交易畫面、下單流程與帳戶導覽，並交付 Figma 設計與元件規格給台灣工程團隊。">I worked remotely at Moneta Markets on the trading screen, the order flow and account navigation. I delivered Figma designs and component specs to the engineering team in Taiwan.</p>
+        <p class="copy u-mt14" data-zh="以下畫面涵蓋首頁與自選清單、交易下單與商品分析三個主要流程。">The screens below cover the home and watchlist view, the trade order flow and instrument analysis.</p>
+        <ul class="roles">
+          <li data-zh="我重整了交易畫面版面，讓報價、持倉與下單資訊更好掃讀。">I reorganized the trading screen layout so quotes, positions and order information are easier to scan.</li>
+          <li data-zh="我調整了下單流程的視覺層級，讓關鍵動作與狀態更清楚。">I adjusted the visual hierarchy of the order flow so key actions and states are clearer.</li>
+          <li data-zh="我重新設計了帳戶管理導覽，縮短常用路徑。">I redesigned account-management navigation to shorten common paths.</li>
+          <li data-zh="我和台灣工程團隊非同步合作，交付 Figma 設計與元件規格。">I worked asynchronously with the engineering team in Taiwan and delivered Figma designs and component specs.</li>
+        </ul>
+        <p class="mono u-mt16" data-zh="畫面：見下方圖組。">Screens: shown below.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="screens">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 data-zh="三張 Moneta 畫面">Three Moneta screens</h2>
+        <span class="mono" data-zh="逐張檢視完整畫面">Inspect each screen in full</span>
+      </div>
+      <div class="screen-stack">
+        <figure class="screen-shot">
+          <img src="../assets/img/moneta-home.webp" width="750" height="1624" alt="Moneta Markets home screen with markets watchlist" loading="lazy" decoding="async">
+          <figcaption class="mono" data-zh="首頁與自選清單">Home &amp; Watchlist</figcaption>
+        </figure>
+        <figure class="screen-shot">
+          <img src="../assets/img/moneta-trade.webp" width="750" height="1624" alt="Moneta Markets trade order screen with amount selection" loading="lazy" decoding="async">
+          <figcaption class="mono" data-zh="交易下單">Trade Order</figcaption>
+        </figure>
+        <figure class="screen-shot">
+          <img src="../assets/img/moneta-analysis.webp" width="750" height="1624" alt="Moneta Markets instrument analysis screen" loading="lazy" decoding="async">
+          <figcaption class="mono" data-zh="商品分析">Instrument Analysis</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec alt">
+    <div class="wrap">
+      <a class="next-case" href="startrader.html">
+        <div>
+          <span class="mono" data-zh="回到第一個案例">Back to the first case</span>
+          <div class="next-title">STARTRADER</div>
+        </div>
+        <span class="ar" aria-hidden="true"></span>
+      </a>
+      <footer class="foot mono">
+        <span>&copy; 2026 Roy Xiong</span>
+        <a href="../index.html#work" data-zh="返回作品列表">All work</a>
+      </footer>
+    </div>
+  </section>
 </main>
 </body>
 </html>
